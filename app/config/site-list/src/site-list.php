@@ -317,7 +317,9 @@ function sitelist_send_http_post($url, $postParams) {
   curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($postParams));
   curl_setopt($ch, CURLOPT_RETURNTRANSFER, TRUE);
   $json = curl_exec($ch);
-  curl_close($ch);
+  if (version_compare(phpversion(), '8.0', '<')) {
+    curl_close($ch);
+  }
   return $json;
 }
 

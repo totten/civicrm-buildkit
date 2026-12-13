@@ -121,7 +121,7 @@ function downloadFile(string $url, string $outputFile): void {
   if (curl_errno($ch)) {
     throw new \RuntimeException('Error: ' . curl_error($ch));
   }
-  if (version_compare(phpversion(), '8.6', '<=')) {
+  if (version_compare(phpversion(), '8.0', '<')) {
     curl_close($ch);
   }
   fclose($fp);
